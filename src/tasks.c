@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 int compare_arrays(const int *arr1, const int *arr2, int length) {
     if (!arr1 || !arr2) return 0;
@@ -8,12 +10,16 @@ int compare_arrays(const int *arr1, const int *arr2, int length) {
     return 1;
 }
 
-void swap(int *x, int *y) {
-    if (x && y) {
-        int temp = *x;
-        *x = *y;
-        *y = temp;
+void swap(void *a, void *b, size_t size) {
+    if (a == NULL || b == NULL) {
+        return;
     }
+
+    unsigned char temp[size];
+
+    memcpy(temp, a, size);
+    memcpy(a, b, size);
+    memcpy(b, temp, size);
 }
 
 void print_array(const int *arr, int width, int height) {
@@ -43,15 +49,23 @@ int main(void) {
     printf("3. Array comparison: %d\n", compare_arrays(a, b, 3));
 
     FILE *f = fopen("foo.txt", "r");
-    if (f) {
-        int num, sum = 0;
-        while (fscanf(f, "%d", &num) == 1) sum += num;
-        fclose(f);
+
+    if (f == NULL) {
+        printf("Error: Could not open foo.txt\n");
+    } else {
+        int num;
+        int sum = 0;
+
+        while (fscanf(f, "%d", &num) == 1) {
+            sum += num;
+        }
+
         printf("4. File sum: %d\n", sum);
+        fclose(f);
     }
 
     int x = 15, y = 42;
-    swap(&x, &y);
+    swap(&x, &y, sizeof(x));
     printf("5. Swap: x=%d, y=%d\n", x, y);
 
     int mat[2][3] = {{1, 2, 3}, {4, 5, 6}};

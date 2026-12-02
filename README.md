@@ -72,16 +72,21 @@ Clean the project: make clean
 
 Testing
 
-Pointer and array exercises -
-Compare matching arrays     -
-Compare different arrays    -
-Read numbers from file      -
-Swap two values             -
-Play Tic-Tac-Toe            -
+Pointer and array exercises - Pass
+Compare matching arrays     - Pass
+Compare different arrays    - Pass
+Read numbers from file      - Pass
+Swap two values             - Pass
+Play Tic-Tac-Toe            - Pass
 
 Evidence
 
-Boot screen: 
+Tasks:          ![Tasks](screenshots/w0tasks.png)
+
+Tic-Tac-Toe:    ![Tic-Tac-Toe](screenshots/w0tic1.png)
+                ![Tic-Tac-Toe](screenshots/w0tic2.png)
+                ![Tic-Tac-Toe](screenshots/w0tic3.png)
+                ![Tic-Tac-Toe](screenshots/w0tic4.png)
 
 What I Learned
 
